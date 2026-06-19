@@ -1,0 +1,18 @@
+# Python
+web/.env
+web/__pycache__/
+web/*.pyc
+web/*.pyo
+web/.venv/
+web/venv/
+*.egg-info/
+
+# Arduino build artifacts
+arduino/**/*.elf
+arduino/**/*.hex
+arduino/**/*.bin
+arduino/**/build/
+
+# OS
+.DS_Store
+Thumbs.db

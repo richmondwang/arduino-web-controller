@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arduino LED Controller</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Arduino LED Controller</h1>
+            <div class="status-bar">
+                <span class="status-indicator">
+                    <span class="dot" id="status-dot"></span>
+                    <span id="status-text">Checking connection...</span>
+                </span>
+            </div>
+        </header>
+
+        <main>
+            <div class="led-controls">
+                <button
+                    class="led-btn green-btn {{ 'active' if led_states.green else '' }}"
+                    id="green-btn"
+                    data-color="green"
+                    data-state="{{ 'on' if led_states.green else 'off' }}"
+                    aria-pressed="{{ 'true' if led_states.green else 'false' }}"
+                    aria-label="Toggle green LED"
+                >
+                    <span class="led-icon">&#11044;</span>
+                    <span class="led-label">Green LED</span>
+                    <span class="led-status">{{ 'ON' if led_states.green else 'OFF' }}</span>
+                </button>
+
+                <button
+                    class="led-btn red-btn {{ 'active' if led_states.red else '' }}"
+                    id="red-btn"
+                    data-color="red"
+                    data-state="{{ 'on' if led_states.red else 'off' }}"
+                    aria-pressed="{{ 'true' if led_states.red else 'false' }}"
+                    aria-label="Toggle red LED"
+                >
+                    <span class="led-icon">&#11044;</span>
+                    <span class="led-label">Red LED</span>
+                    <span class="led-status">{{ 'ON' if led_states.red else 'OFF' }}</span>
+                </button>
+            </div>
+        </main>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
